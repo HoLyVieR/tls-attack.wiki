@@ -2,7 +2,7 @@
 
 #### With data
 
-If you wish to automatically fill an object based on serialized data, you can use the method `decode` of an instance of the object that matches the serialized typed. This will be in almost all cases `TLSHeader`.
+If you want to automatically fill an object based on serialized data, you can use the method `decode` of an instance of the object that matches the serialized typed. This will be in almost all cases `TLSHeader`.
 
 Example :
 
