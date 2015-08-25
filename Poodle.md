@@ -1,6 +1,6 @@
 ### Poodle
 
-This implements the Poodle attack has described in numerous papers like [This POODLE Bites: Exploiting The
+This implements the Poodle attack as described in numerous papers like [This POODLE Bites: Exploiting The
 SSL 3.0 Fallback](https://www.openssl.org/~bodo/ssl-poodle.pdf). It offers a practical proof of concept which solves many issue when dealing with real-world attack.
 
 An example of the usage of this module can be found in [here](blob/master/example-poodle.py).
