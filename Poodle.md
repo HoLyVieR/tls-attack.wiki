@@ -7,8 +7,9 @@ An example of the usage of this module can be found in [here](blob/master/exampl
 
 #### Tested browsers
 
- - Firefox 16.0.1 (fully works)
- - Firefox 3.6.13 (downgrade doesn't work, requires to disable TLS 1.0 manually)
+ - Firefox 16.0.1
+
+Note : The downgrade attack required for Poodle partially works. It has to be the first time the browser connects to the server for it to work.
 
 #### Tested servers
 
