@@ -31,7 +31,46 @@ TLSHeader {
 
 #### Without data
 
+Structure value can be assigned with the constructor.
 
+Example :
+
+```
+header = TLSHeader (
+	version = TLSVersion.TLS10,
+	body = TLSHeartbeat (
+		heartbeat_type = TLSHeartbeatMessageType.HEARTBEAT_REQUEST,
+		length = 0x4000,
+		payload = b""
+	)
+)
+```
+
+If you wish to modify field value after the initialization it's possible to do so by changing the attribute value.
+
+Example : 
+
+```
+header.version = TLSVersion.TLS11
+```
+
+When manually filling structure data, you can use the magic class `TLSAuto` to automatically assign the correct value to a length field or a type field. The correct value will be computed when encoding the structure or displaying it.
+
+Example : 
+
+```
+header = TLSHeader (
+	content_type = TLSAuto(),
+	version = TLSVersion.TLS10,
+	body = TLSHeartbeat (
+		heartbeat_type = TLSHeartbeatMessageType.HEARTBEAT_REQUEST,
+		length = 0x4000,
+		payload = b""
+	)
+)
+```
+
+Here `content_type` will have the value 24 assigned when it's encoded or printed.
 
 ### Structure definition
 
