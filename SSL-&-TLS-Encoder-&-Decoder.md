@@ -74,6 +74,40 @@ Here `content_type` will have the value 24 assigned when it's encoded or printed
 
 ### Structure definition
 
+Every structure must inherit from the class `TLSStructure`. You usually want to import two things : `TLSStructure` and the annotation from `TLSAnnotation`.
 
+Example : 
+
+```
+from tls_attack.structure.TLSStructure import TLSStructure
+from tls_attack.structure.TLSAnnotation import *
+
+class TLSEmpty(TLSStructure):
+	pass
+```
+
+You must declare field as static value of the class with the annotation from `TLSAnnotation`. The main annotation is `TLSField`. The order of the declaration of the field must be the same from the order in which they are serialized.
+
+Example : 
+
+```
+from tls_attack.structure.TLSStructure import TLSStructure
+from tls_attack.structure.TLSAnnotation import *
+
+class TLSSomething(TLSStructure):
+	field_name = TLSField(size = 2,  type = "bytes")
+
+```
+
+Parameters of `TLSField`
+
+* size - Size in byte of the field.
+* type - Type that the byte must be interpreted with. Must be : "bytes", "int", "enum" or the class name of an other `TLSStructure`.
+* (optional) type_ref - To implement switch case type, this value must be an enum class. This enum class will be used at runtime to replace the type parameter with the correct class value.
+* (optional) type_list - Represents whether the field is a list or not. When set to `True`, the field is decoded as a list of `type`.
+* (optional) type_enum - When type is set to "enum", this value must be set to an enum class. This enum class will be used at runtime to replace the decoded value with the corresponding enum element.
+* (optional) encryptable - Represents whether the field becomes encrypted when a `ChangeCipherSpec` is sent.
+* (optional) optional - If no data is remaining this field will stay empty. This is used for structure which have more value in some version of SSL / TLS.
+* (optional) default - Default value of the field when no value is provided.
 
 ### State 
