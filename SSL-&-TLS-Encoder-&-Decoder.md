@@ -110,4 +110,36 @@ Parameters of `TLSField`
 * (optional) optional - If no data is remaining this field will stay empty. This is used for structure which have more value in some version of SSL / TLS.
 * (optional) default - Default value of the field when no value is provided.
 
+For value which depend on previously decoded value, it's possible to use the `TLSFieldRef` class.
+
+Example : 
+
+```
+class TLSHeader(TLSStructure):
+	content_type = TLSField(size = 1, type = "int", default = TLSAuto())
+	version      = TLSField(size = 2, type = "enum", type_enum = TLSVersion)
+	length       = TLSField(size = 2, type = "int", default = TLSAuto())
+	body         = TLSField(
+		size = TLSFieldRef(name = "length"), 
+		type = TLSFieldRef(name = "content_type"),
+		type_ref = TLSContentType,
+		encryptable = True
+	)
+``` 
+
+In this case, the `size` and the `type` will depend on the value of the `length` field and the `content_type` field.
+
+To simplify the declaration of the structure, it's recommended to use the annotation `TLSAuto` for the default value of field which depend on other value. In the previous example, the field `length` and `content_type` will be automatically filled with the correct value based on the content of the `body`.
+
 ### State 
+
+In order to keep state of the connection and have encrypted field properly decoded, you can keep the state of the connection with `TLSState`. Once initialized, every decoded structure must be fed to the `update` method. This method takes two parameters : 
+
+* source - Must be either `TLSSource.CLIENT` or `TLSSource.SERVER`
+* tls_object - `TLSStructure` decoded.
+
+This class also has the following attributes which are updated :
+
+* cipher_suite - Currently negotiated cipher suite. When none are negotiated the value is `TLSCipherSuite.TLS_NULL_WITH_NULL_NULL`
+* compression - Currently negotiated compression.
+* encrypted - Map that indicates if the structure coming from the specified source is encrypted. Keys to this map are `TLSSource.CLIENT` and `TLSSource.SERVER`.
